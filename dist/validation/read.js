@@ -21,4 +21,3 @@ export const read = (options, key) => {
         default: (fallback) => (raw === undefined ? validate(fallback, key) : validated()),
     };
 };
-//# sourceMappingURL=read.js.map

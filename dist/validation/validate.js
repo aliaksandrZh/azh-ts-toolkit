@@ -103,4 +103,3 @@ export const validateSafe = (value, label = "value") => {
         asEnum: (choices) => attempt(() => validate(value, label).asEnum(choices)),
     };
 };
-//# sourceMappingURL=validate.js.map

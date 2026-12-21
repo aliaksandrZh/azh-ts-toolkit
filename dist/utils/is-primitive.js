@@ -6,4 +6,3 @@ export const isNoneEmptyPrimitive = (val) => {
 export const isPrimitive = (val) => {
     return val !== Object(val);
 };
-//# sourceMappingURL=is-primitive.js.map
