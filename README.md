@@ -8,8 +8,6 @@ A tiny, dependency-free TypeScript toolkit for validating and coercing single va
 pnpm add github:aliaksandrZh/azh-ts-toolkit
 ```
 
-The package ships TypeScript source; run your project with a TS-capable loader (e.g. `tsx`) or a bundler (Vite, esbuild) — plain `node` does not execute TS from `node_modules`.
-
 ## Usage
 
 The package exposes three entry points: `azh-ts-toolkit/utils`, `azh-ts-toolkit/validation`, and the root `azh-ts-toolkit` (everything from both).
@@ -82,6 +80,7 @@ read(config, "retries").default(3).asNumber().positive(); // 3 (fallback validat
 
 ```sh
 pnpm install
+pnpm build      # compile src -> dist (commit dist after changes to src)
 pnpm typecheck   # tsc --noEmit
 pnpm test        # vitest run
 pnpm test:watch
