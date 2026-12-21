@@ -10,6 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest --watch"
   },
+  "dependencies": {
+    "@ts-toolkit/utils": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2",

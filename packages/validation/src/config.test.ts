@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { getEnv } from "./config.helper.ts";
+import { getEnv } from "./config.ts";
 
 const TEST_KEY = "ENV_HELPER_TEST_VARIABLE";
 

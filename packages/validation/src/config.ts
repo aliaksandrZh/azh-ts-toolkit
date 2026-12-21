@@ -1,5 +1,4 @@
-import { isNoneEmptyPrimitive } from "./helpers/is-primitive.ts";
-import type { NonEmptyPrimitive } from "./helpers/types.ts";
+import { isNoneEmptyPrimitive, type NonEmptyPrimitive } from "@ts-toolkit/utils";
 
 export const getConfig = (key: string, options: Record<string, unknown>) => {
   const raw = options[key];

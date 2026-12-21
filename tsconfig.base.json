@@ -8,6 +8,7 @@
     "sourceMap": true,
     "verbatimModuleSyntax": true,
     "rewriteRelativeImportExtensions": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "types": [
       "node"
