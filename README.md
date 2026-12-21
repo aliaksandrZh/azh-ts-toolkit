@@ -2,6 +2,14 @@
 
 A tiny, dependency-free TypeScript toolkit for validating and coercing single values, with primitive type guards as the foundation. Zero runtime dependencies, ships as TypeScript source, runs on Node ≥ 26 (native type stripping).
 
+## Install
+
+```sh
+pnpm add github:aliaksandrZh/azh-ts-toolkit
+```
+
+The package ships TypeScript source; run your project with a TS-capable loader (e.g. `tsx`) or a bundler (Vite, esbuild) — plain `node` does not execute TS from `node_modules`.
+
 ## Usage
 
 The package exposes three entry points: `azh-ts-toolkit/utils`, `azh-ts-toolkit/validation`, and the root `azh-ts-toolkit` (everything from both).
