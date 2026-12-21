@@ -10,9 +10,7 @@ describe("validate", () => {
     });
 
     it.each([undefined, null, ""])("rejects %s", (value) => {
-      expect(() => validate(value).nonEmpty().asString()).toThrow(
-        "value must not be empty",
-      );
+      expect(() => validate(value).nonEmpty()).toThrow("value must not be empty");
     });
 
     it("includes the label in the error", () => {
