@@ -1,4 +1,4 @@
-import type { NonEmptyPrimitive, Primitive } from "../utils/index.ts";
+import type { NonEmptyPrimitive, Primitive } from "../types/data-types.ts";
 export interface NumberValidator {
     positive: () => number;
     negative: () => number;

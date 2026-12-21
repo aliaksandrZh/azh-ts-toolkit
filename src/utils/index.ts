@@ -1,2 +1,3 @@
 export { isPrimitive, isNoneEmptyPrimitive } from "./is-primitive.ts";
-export type { Brand, Primitive, NonEmptyPrimitive } from "./types.ts";
+export { resolveDate } from "./date.ts";
+export { getRandomGuid } from "./guid.ts";

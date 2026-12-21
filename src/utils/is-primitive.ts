@@ -1,4 +1,4 @@
-import type { NonEmptyPrimitive, Primitive } from "./types.ts";
+import type { NonEmptyPrimitive, Primitive } from "../types/index.ts";
 
 export const isNoneEmptyPrimitive = (val: unknown): val is NonEmptyPrimitive => {
   if (val === null || val === undefined) return false;

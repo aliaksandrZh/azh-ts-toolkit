@@ -1,4 +1,4 @@
-import type { NonEmptyPrimitive } from "../utils/index.ts";
+import type { NonEmptyPrimitive } from "../types/data-types.ts";
 import { type Validator } from "./validate.ts";
 export interface Readable {
     required: () => Validator;
