@@ -1,17 +1,36 @@
-# azh-ts-toolkit
+# @aliaksandrzh/ts-toolkit
 
-A tiny, dependency-free TypeScript toolkit for validating and coercing single values, with primitive type guards as the foundation. Zero runtime dependencies, ships as TypeScript source, runs on Node ≥ 26 (native type stripping).
+A tiny, dependency-free TypeScript toolkit for validating and coercing single values, with primitive type guards as the foundation. Zero runtime dependencies, ships as compiled JavaScript with type declarations, and runs on Node ≥ 26.
 
+## Installation
 
+Configure the @aliaksandrzh scope in your project-level .npmrc:
+
+```ini
+@aliaksandrzh:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+Set GITHUB_TOKEN to a GitHub token with read:packages permission and access to this package, then install:
+
+```sh
+pnpm add @aliaksandrzh/ts-toolkit
+```
+
+For GitHub Actions, grant the workflow packages: read permission and access to this package.
+
+## Publishing
+
+Publishing is triggered by publishing a GitHub Release. The workflow builds and publishes the package to GitHub Packages using the repository GITHUB_TOKEN.
 
 ## Usage
 
-The package exposes three entry points: `azh-ts-toolkit/utils`, `azh-ts-toolkit/validation`, and the root `azh-ts-toolkit` (everything from both).
+The package exposes three entry points: `@aliaksandrzh/ts-toolkit/utils`, `@aliaksandrzh/ts-toolkit/validation`, and the root `@aliaksandrzh/ts-toolkit` (everything from both).
 
 ### utils — primitive guards and types
 
 ```ts
-import { isPrimitive, isNoneEmptyPrimitive } from "azh-ts-toolkit/utils";
+import { isPrimitive, isNoneEmptyPrimitive } from "@aliaksandrzh/ts-toolkit/utils";
 
 isPrimitive(null);          // true
 isPrimitive("42");          // true
@@ -25,7 +44,7 @@ Types: `Primitive` (`string | number | boolean | null | undefined`), `NonEmptyPr
 ### validation — check and coerce single values
 
 ```ts
-import { validate } from "azh-ts-toolkit/validation";
+import { validate } from "@aliaksandrzh/ts-toolkit/validation";
 
 validate("42", "port").asNumber().positive(); // 42
 validate("true").asBool();                    // true
@@ -43,7 +62,7 @@ validate("dev", "env").asEnum(["dev", "prod"] as const); // "dev"
 `validateSafe` mirrors `validate` but returns `null` on any failed step instead of throwing:
 
 ```ts
-import { validateSafe } from "azh-ts-toolkit/validation";
+import { validateSafe } from "@aliaksandrzh/ts-toolkit/validation";
 
 validateSafe("abc").asNumber().positive(); // null
 validateSafe("-1").asNumber().positive();  // null
@@ -55,7 +74,7 @@ validateSafe("1").asNumber().positive();   // 1
 `read` looks up a key in a record and hands it to validation. It decides presence via `required()` or `default()`, and labels failures with the key:
 
 ```ts
-import { read } from "azh-ts-toolkit/validation";
+import { read } from "@aliaksandrzh/ts-toolkit/validation";
 
 const config = { port: "8080", env: "dev" };
 
@@ -68,9 +87,9 @@ read(config, "retries").default(3).asNumber().positive(); // 3 (fallback validat
 
 | Entry point | Exports |
 | --- | --- |
-| `azh-ts-toolkit/utils` | `isPrimitive`, `isNoneEmptyPrimitive`, types `Brand`, `Primitive`, `NonEmptyPrimitive` |
-| `azh-ts-toolkit/validation` | `read`, `validate`, `validateSafe`, types `Readable`, `Validator`, `SafeValidator`, `NumberValidator`, `SafeNumberValidator` |
-| `azh-ts-toolkit` | everything from both |
+| `@aliaksandrzh/ts-toolkit/utils` | `isPrimitive`, `isNoneEmptyPrimitive`, types `Brand`, `Primitive`, `NonEmptyPrimitive` |
+| `@aliaksandrzh/ts-toolkit/validation` | `read`, `validate`, `validateSafe`, types `Readable`, `Validator`, `SafeValidator`, `NumberValidator`, `SafeNumberValidator` |
+| `@aliaksandrzh/ts-toolkit` | everything from both |
 
 ## Development
 
