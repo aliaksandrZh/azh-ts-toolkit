@@ -13,9 +13,9 @@ export const read = (options, key) => {
         return validate(raw, key);
     };
     return {
-        required: () => {
+        required: (errorMessage) => {
             if (raw === undefined)
-                throw new Error(`Missing required value: ${key}`);
+                throw new Error(errorMessage ?? `Missing required value: ${key}`);
             return validated();
         },
         default: (fallback) => (raw === undefined ? validate(fallback, key) : validated()),

@@ -11,6 +11,13 @@ describe("read", () => {
       );
     });
 
+    it("throws when the option is missing with custom error", () => {
+      const customErrorMessage = "Custom error message";
+      expect(() => read({}, KEY).required(customErrorMessage).asString()).toThrow(
+       customErrorMessage,
+      );
+    });
+
     it("returns a validator when the option is present", () => {
       expect(read({ [KEY]: "value" }, KEY).required().asString()).toBe("value");
     });

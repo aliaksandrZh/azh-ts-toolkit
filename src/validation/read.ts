@@ -2,7 +2,7 @@ import type { NonEmptyPrimitive, Primitive } from "../types/data-types.ts";
 import { validate, type Validator } from "./validate.ts";
 
 export interface Readable {
-  required: () => Validator;
+  required: (errorMessage?: string) => Validator;
   default: (fallback: NonEmptyPrimitive) => Validator;
 }
 
@@ -24,8 +24,8 @@ export const read = (options: Record<string, unknown>, key: string): Readable =>
   };
 
   return {
-    required: () => {
-      if (raw === undefined) throw new Error(`Missing required value: ${key}`);
+    required: (errorMessage?: string) => {
+      if (raw === undefined) throw new Error(errorMessage ?? `Missing required value: ${key}`);
       return validated();
     },
     default: (fallback) => (raw === undefined ? validate(fallback, key) : validated()),
