@@ -2,11 +2,7 @@
 
 A tiny, dependency-free TypeScript toolkit for validating and coercing single values, with primitive type guards as the foundation. Zero runtime dependencies, ships as TypeScript source, runs on Node ≥ 26 (native type stripping).
 
-## Install
 
-```sh
-pnpm add github:aliaksandrZh/azh-ts-toolkit
-```
 
 ## Usage
 
