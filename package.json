@@ -1,6 +1,6 @@
 {
   "name": "@aliaksandrzh/azh-ts-toolkit",
-  "version": "0.0.01",
+  "version": "0.0.2",
   "type": "module",
   "files": [
     "dist",
