@@ -1,3 +1,3 @@
 export { isPrimitive, isNoneEmptyPrimitive } from "./is-primitive.ts";
 export { resolveDate } from "./date.ts";
-export { getRandomGuid } from "./guid.ts";
+export { sleep } from "./sleep.ts";
