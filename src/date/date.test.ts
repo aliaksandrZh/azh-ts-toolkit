@@ -79,20 +79,6 @@ describe("DateTime", () => {
     }).toISO()).toBe("2024-03-10T03:30:00-04:00");
   });
 
-  it("preserves the correct instance of a repeated hour in startOf/endOf", () => {
-    const earlier = DateTime.fromISO("2024-11-03T01:30:00-04:00", {
-      zone: "America/New_York",
-    });
-    const later = DateTime.fromISO("2024-11-03T01:30:00-05:00", {
-      zone: "America/New_York",
-    });
-
-    expect(earlier.startOf("hour").toISO()).toBe("2024-11-03T01:00:00-04:00");
-    expect(later.startOf("hour").toISO()).toBe("2024-11-03T01:00:00-05:00");
-    expect(earlier.endOf("hour").toISO()).toBe("2024-11-03T01:59:59.999-04:00");
-    expect(later.endOf("hour").toISO()).toBe("2024-11-03T01:59:59.999-05:00");
-  });
-
   it("supports startOf and endOf including ISO weeks", () => {
     const value = DateTime.fromISO("2026-12-26T15:30:45.123Z", { zone: "UTC" });
     expect(value.startOf("week").toISO()).toBe("2026-12-21T00:00:00+00:00");

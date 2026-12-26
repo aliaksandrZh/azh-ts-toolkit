@@ -211,20 +211,6 @@ export class DateTime {
     return this.offset > Math.min(jan.offset, jul.offset);
   }
 
-  private setPreservingOffset(fields: DateTimeObject): DateTime {
-    const earlier = DateTime.fromObject(fields, {
-      zone: this.zoneName,
-      disambiguation: "earlier",
-    });
-    if (earlier.offset === this.offset) return earlier;
-
-    const later = DateTime.fromObject(fields, {
-      zone: this.zoneName,
-      disambiguation: "later",
-    });
-    return later.offset === this.offset ? later : earlier;
-  }
-
   set(fields: Partial<DateTimeObject>, options: Pick<DateTimeOptions, "disambiguation"> = {}): DateTime {
     return DateTime.fromObject({
       year: fields.year ?? this.year,
@@ -340,43 +326,31 @@ export class DateTime {
         fields.minute = 0;
         fields.second = 0;
         fields.millisecond = 0;
-        return this.setPreservingOffset(fields);
+        break;
       case "minute":
         fields.second = 0;
         fields.millisecond = 0;
-        return this.setPreservingOffset(fields);
+        break;
       case "second":
-        return new DateTime(this.ts - this.millisecond, this.zoneName);
+        fields.millisecond = 0;
+        break;
       case "millisecond":
-        return this;
+        break;
     }
     return this.set(fields);
   }
 
   endOf(unit: DateTimeUnit): DateTime {
-    if (unit === "hour" || unit === "minute") {
-      const fields: DateTimeObject = {
-        year: this.year,
-        month: this.month,
-        day: this.day,
-        hour: this.hour,
-        minute: unit === "hour" ? 59 : this.minute,
-        second: 59,
-        millisecond: 999,
-      };
-      return this.setPreservingOffset(fields);
-    }
-    if (unit === "second") {
-      return new DateTime(this.ts - this.millisecond + 999, this.zoneName);
-    }
-    if (unit === "millisecond") return this;
-
     const next = this.startOf(unit).plus({
       years: unit === "year" ? 1 : 0,
       quarters: unit === "quarter" ? 1 : 0,
       months: unit === "month" ? 1 : 0,
       weeks: unit === "week" ? 1 : 0,
       days: unit === "day" ? 1 : 0,
+      hours: unit === "hour" ? 1 : 0,
+      minutes: unit === "minute" ? 1 : 0,
+      seconds: unit === "second" ? 1 : 0,
+      milliseconds: unit === "millisecond" ? 1 : 0,
     });
     return next.minus({ milliseconds: 1 });
   }

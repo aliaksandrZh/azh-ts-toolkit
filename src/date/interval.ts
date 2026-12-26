@@ -27,7 +27,6 @@ export class Interval {
   }
 
   get isEmpty(): boolean { return this.start.ts === this.end.ts; }
-  get isValid(): boolean { return true; }
 
   contains(dateTime: DateTime): boolean {
     return dateTime.ts >= this.start.ts && dateTime.ts < this.end.ts;
