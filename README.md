@@ -1,6 +1,6 @@
 # @aliaksandrzh/azh-ts-toolkit
 
-A tiny, dependency-free TypeScript toolkit for validating and coercing single values, with primitive type guards as the foundation. Zero runtime dependencies, ships as compiled JavaScript with type declarations, and runs on Node ≥ 26.
+A small, dependency-free TypeScript toolkit for validation, primitive type guards, and date/time operations. It has zero runtime dependencies, ships compiled JavaScript with type declarations, and runs on Node ≥ 26.
 
 ## Installation
 
@@ -23,9 +23,43 @@ For GitHub Actions, grant the workflow packages: read permission and access to t
 
 Publishing is triggered by pushing a version tag (for example, `v0.2.1`) or manually running the Publish workflow. The tag must match the package version.
 
-## Usage
+## Entry points
 
-The package exposes three entry points: `@aliaksandrzh/azh-ts-toolkit/utils`, `@aliaksandrzh/azh-ts-toolkit/validation`, and the root `@aliaksandrzh/azh-ts-toolkit` (everything from both).
+| Entry point | Purpose |
+| --- | --- |
+| `@aliaksandrzh/azh-ts-toolkit` | Root exports for general toolkit utilities and validation |
+| `@aliaksandrzh/azh-ts-toolkit/utils` | Primitive guards and utility functions |
+| `@aliaksandrzh/azh-ts-toolkit/validation` | Value validation and coercion |
+| `@aliaksandrzh/azh-ts-toolkit/date` | Date/time, durations, intervals, and time zones |
+
+## Date and time
+
+The `/date` entry point provides a compact, Luxon-style API built around `DateTime`, `Duration`, and `Interval`.
+
+```ts
+import { DateTime, Duration, Interval } from "@aliaksandrzh/azh-ts-toolkit/date";
+
+const meeting = DateTime.fromObject(
+  { year: 2026, month: 12, day: 26, hour: 15, minute: 30 },
+  { zone: "Europe/Vilnius" },
+);
+
+const tokyo = DateTime.fromISO("2026-12-26T13:30:00Z")
+  .setZone("Asia/Tokyo");
+
+const tomorrowAtSameTime = meeting.plus({ days: 1 });
+const exactly24HoursLater = meeting.plus({ hours: 24 });
+
+const duration = Duration.fromObject({ hours: 2, minutes: 30 });
+const booking = Interval.fromDateTimes(meeting, meeting.plus(duration));
+
+console.log(tokyo.toISO());
+console.log(booking.length("minutes"));
+```
+
+See the [date/time API guide](docs/date.md) for parsing, arithmetic, time-zone and DST behaviour, formatting, and the complete public API.
+
+## Usage
 
 ### utils — primitive guards and types
 
@@ -89,7 +123,7 @@ read(config, "retries").default(3).asNumber().positive(); // 3 (fallback validat
 | --- | --- |
 | `@aliaksandrzh/azh-ts-toolkit/utils` | `isPrimitive`, `isNoneEmptyPrimitive`, types `Brand`, `Primitive`, `NonEmptyPrimitive` |
 | `@aliaksandrzh/azh-ts-toolkit/validation` | `read`, `validate`, `validateSafe`, types `Readable`, `Validator`, `SafeValidator`, `NumberValidator`, `SafeNumberValidator` |
-| `@aliaksandrzh/azh-ts-toolkit` | everything from both |
+| `@aliaksandrzh/azh-ts-toolkit/date` | `DateTime`, `Duration`, `Interval`, `DateTimeError`, and date-related types |\n| `@aliaksandrzh/azh-ts-toolkit` | Root utilities and validation exports |
 
 ## Development
 

@@ -1,6 +1,6 @@
 {
   "name": "@aliaksandrzh/azh-ts-toolkit",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "files": [
     "dist",
@@ -17,7 +17,8 @@
     ".": "./dist/index.js",
     "./utils": "./dist/utils/index.js",
     "./validation": "./dist/validation/index.js",
-    "./types": "./dist/types/index.js"
+    "./types": "./dist/types/index.js",
+    "./date": "./dist/date/index.js"
   },
   "engines": {
     "node": ">=26"
